@@ -1,0 +1,31 @@
+{
+  "_purpose": "Active RankMixer ordering hints for TAAC2026 PCVR. train.py appends any uncovered schema fids to a final __rest__ group, so this file can focus on high-value semantic ordering without dropping features.",
+  "_format": "Top-level keys: 'user_ns_groups' and 'item_ns_groups', each mapping a group name (e.g. 'U1') to a list of feature ids (fids). All other keys whose names begin with '_' are human-readable notes and are ignored by train.py.",
+  "_usage": "train.py loads this file (path given by --ns_groups_json, default ./ns_groups.json), converts fids into schema positional indices, and appends omitted schema fids to __rest__. With ns_tokenizer_type=rankmixer, groups mainly control embedding concatenation order before the fixed token split.",
+
+  "_comment": "NS token groups for parquet data. Values are fids (the numeric suffix in column names, e.g. user_int_feats_{fid}); train.py converts them to schema entry indices at load time.",
+  "_note_T": "Current run.sh uses rankmixer with user_ns_tokens=4, item_ns_tokens=2, num_queries=2, and FFT=1 token: num_ns=8, T=2*4+8=16. Group count here does not change T in rankmixer mode.",
+  "_note_user_dense": "All user dense features (fid 61/62/63/64/65/66/87/89/90/91, total_dim=918) are concatenated and projected to a single NS token. Not configured here.",
+  "_note_shared_fids": "Fids 62/63/64/65/66/89/90/91 appear in both user_int_feats and user_dense_feats. The int and float parts jointly describe the same underlying signal. The int parts are grouped via GroupNSTokenizer below; the float parts are included in the single user_dense NS token.",
+
+  "user_ns_groups": {
+    "U_pair_62_66": [62, 63, 64, 65, 66],
+    "U_time": [9001, 9002, 9003, 9004, 9005],
+    "U1": [1, 15],
+    "U2": [48, 49, 89, 90, 91],
+    "U3": [80],
+    "U4": [51, 52, 53, 54, 86],
+    "U5": [82, 92, 93],
+    "U6": [50, 60, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109],
+    "U7": [3, 4, 55, 56, 57, 58, 59]
+  },
+
+  "item_ns_groups": {
+    "I_candidate_main": [16],
+    "I_candidate_sparse_aux": [11],
+    "I1": [13],
+    "I2": [5, 6, 7, 8, 12],
+    "I3": [81, 83, 84, 85],
+    "I4": [9, 10]
+  }
+}
